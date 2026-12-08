@@ -1,0 +1,16 @@
+{
+  "source": "Official Texas Roadhouse nutrition guide (via Nutritionix), as published at roadhousemenuguide.com",
+  "note": "Fresh-baked rolls are not listed in the official nutrition guide, so no calorie figure is given for them. Prices and nutrition vary by location.",
+  "items": [
+    {"name": "Cactus Blossom", "calories": 2250, "category": "Appetizers"},
+    {"name": "Cheese Fries", "calories": 1240, "category": "Appetizers"},
+    {"name": "Porterhouse Steak", "calories": 1040, "category": "Steaks"},
+    {"name": "Prime Rib", "calories": 950, "category": "Steaks"},
+    {"name": "Sirloin Steak (6 oz)", "calories": 250, "category": "Steaks"},
+    {"name": "Texas Red Chili (bowl)", "calories": 500, "category": "Sides"},
+    {"name": "Texas Red Chili (cup)", "calories": 250, "category": "Sides"},
+    {"name": "Fried Catfish", "calories": 1080, "category": "Seafood", "note": "Published range 990-1170 depending on portion; midpoint used"},
+    {"name": "Steamed Vegetables", "calories": 190, "category": "Sides"},
+    {"name": "Green Beans", "calories": 100, "category": "Sides"}
+  ]
+}
