@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas Roadhouse Meal Calorie Calculator</title>
+<style>
+  body{font-family:system-ui,Arial,sans-serif;max-width:560px;margin:2rem auto;padding:0 1rem;color:#222}
+  h1{font-size:1.4rem} .row{display:flex;justify-content:space-between;align-items:center;padding:.4rem 0;border-bottom:1px solid #eee}
+  input{width:3.5rem} .total{font-size:1.3rem;font-weight:700;margin-top:1rem}
+  .note{color:#555;font-size:.9rem;margin-top:1rem} a{color:#b3541e}
+</style>
+</head>
+<body>
+<h1>Texas Roadhouse Meal Calorie Calculator</h1>
+<p>Pick your items and quantities to total your meal's calories before you order.</p>
+<div id="items"></div>
+<div class="total">Total: <span id="total">0</span> calories</div>
+<p class="note">Figures from the official Texas Roadhouse nutrition guide. The fresh-baked rolls are not listed in the official guide, so no number is shown for them. Full 157-item nutrition tables and 2026 menu prices: <a href="https://roadhousemenuguide.com/">Roadhouse Menu Guide</a> (independent guide, not affiliated with Texas Roadhouse).</p>
+<script src="calculator.js"></script>
+<script>
+  const box = document.getElementById('items');
+  for (const [name, cal] of Object.entries(MENU)) {
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = `<label>${name} (${cal} cal)</label><input type="number" min="0" value="0" data-item="${name}">`;
+    box.appendChild(row);
+  }
+  box.addEventListener('input', () => {
+    const items = {};
+    document.querySelectorAll('input[data-item]').forEach(i => { const q = parseInt(i.value||'0',10); if (q>0) items[i.dataset.item]=q; });
+    document.getElementById('total').textContent = calculateMeal(items).totalCalories.toLocaleString();
+  });
+</script>
+</body>
+</html>
